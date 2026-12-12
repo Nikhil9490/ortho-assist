@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ortho Assist
 
-## Getting Started
+Prototype orthopedic clinic copilot. It assembles prior-authorization packets from patient records, flags missing evidence, and leaves submission to staff. Around that core it has imaging, medicines, care guidance, an emergency check, appointments, and messaging.
 
-First, run the development server:
+**All patients, doctors, payers, and policies are fictional. Do not put real patient data in this project.** The care guidance and emergency text is draft content that has not been reviewed by a clinician.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local      # then set SESSION_SECRET to a random 32+ character value
+npm run gen-creds -- --force    # creates demo logins; plaintext goes to ../sample_creds.md
+npm run dev                     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`gen-creds` writes salted password hashes to `lib/data/users.json` and the plaintext logins to `../sample_creds.md` (outside this repo). The committed `users.json` belongs to the original author's logins, so regenerate your own with `--force`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Generate a secret with: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Demo accounts
 
-## Learn More
+3 doctors (`dr.raman`, `dr.weiss`, `dr.khan`) and 15 patients, five per doctor. A doctor sees only their own patients and all tabs. A patient sees only their own record and no staff screens. Access is enforced on the server (`/api/session`).
 
-To learn more about Next.js, take a look at the following resources:
+## Checks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Command | What it checks |
+|---|---|
+| `npm run eval` | Rules engine against hand-labeled results for all 15 patients |
+| `npm run smoke` | Server-renders every tab for every patient and role |
+| `npm run auth-check` | Login, access control, cookie tampering, throttling (needs `npm run dev` running and `../sample_creds.md`) |
+| `npm run lint` / `npm run build` | Lint and production build |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How it works
 
-## Deploy on Vercel
+- `lib/rules.ts`: deterministic criteria matching. A fact counts only if its quote appears verbatim in the cited document.
+- `lib/data/`: synthetic charts, fictional payer policies, curated guidance, expected results.
+- `lib/server/auth.ts`: signed session cookie, scrypt password hashes, login throttling.
+- Extraction is fixture data for now. Claude-based extraction is planned.
+- Bookings, messages, and the audit log are stored in browser localStorage (demo only).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Not production-ready
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+No database, no real calendar or messaging, no HIPAA controls, no clinician-reviewed content, and no image viewer.

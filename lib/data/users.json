@@ -1,0 +1,164 @@
+[
+  {
+    "id": "u-raman",
+    "role": "doctor",
+    "username": "dr.raman",
+    "name": "Dr. Priya Raman",
+    "doctorId": "raman",
+    "salt": "8991b40cfcc388108a850f68f6368f49",
+    "hash": "7d37e76064383b682b22db7b26bdf7a85dfe4c0ba4e3bd9ce4cb8dd90ac5c068c41d09ed2ed63e327c302a89966cc7a3d421305fdb8634b66498b1af73e05bb1"
+  },
+  {
+    "id": "u-weiss",
+    "role": "doctor",
+    "username": "dr.weiss",
+    "name": "Dr. Daniel Weiss",
+    "doctorId": "weiss",
+    "salt": "03e7293f745fb744f55525945939fd47",
+    "hash": "146ead13f9028cb2128435d956e7e5fa0c0a4d7cc1bedc765ab70f8c4624cb7bb935557459c98e8e400970405cd3b999e08028313923f5e9ef3f4520b1ee3ae2"
+  },
+  {
+    "id": "u-khan",
+    "role": "doctor",
+    "username": "dr.khan",
+    "name": "Dr. Aisha Khan",
+    "doctorId": "khan",
+    "salt": "da48a27c1e501ff900e2985260bed339",
+    "hash": "da6ae9bf3b8143d13e60c803f44e20072f6c157d3a1da515591caf6f6ef4b104ab796bf20922fd8308eadeaa24114d8ad0879d55bc83f16b8debd63f65f4c69e"
+  },
+  {
+    "id": "u-p1",
+    "role": "patient",
+    "username": "maria.alvarez",
+    "name": "Maria Alvarez",
+    "patientId": "p1",
+    "salt": "dc32d753b3395062470843a7262e8e7c",
+    "hash": "a9e643fab80d312bfa28f8e91b610e8ea0af1d2ebe36d816f9a2668f2c7effb069260096c3e975f05e9887dbd8b5b4f3acc891a42d7e2ec06a17b4c1fd8b9a61"
+  },
+  {
+    "id": "u-p3",
+    "role": "patient",
+    "username": "linda.chen",
+    "name": "Linda Chen",
+    "patientId": "p3",
+    "salt": "022404a47a0ce710f46420970c4ffdd2",
+    "hash": "004b758b900a51a797ffd01cb1afb99e6ebfbb1e69518dfa5ac71cfb1fe9b8b5427b57a30477e81a45cec901571860dcdff6a6ffbbcdfc670f4a415cca65c1f7"
+  },
+  {
+    "id": "u-p4",
+    "role": "patient",
+    "username": "robert.hayes",
+    "name": "Robert Hayes",
+    "patientId": "p4",
+    "salt": "d5d7a231a651f9fc5d56412f734aec99",
+    "hash": "fdbfda713cafcdb2838cd4c1c30ead433808bfb684976a20cca26bae7cbdc651852c12e66e00bcaf7d474fe1b9983e2eb746b30e4ee43755fe0885ac80982f70"
+  },
+  {
+    "id": "u-p5",
+    "role": "patient",
+    "username": "priya.nair",
+    "name": "Priya Nair",
+    "patientId": "p5",
+    "salt": "c1892d043fae5ffa9da33e638ddc0afa",
+    "hash": "95adcaab49bb94b35585492fc8acbe1cfc4eee9b11bd1be7010f68ccc60a530b4c0b0ac64fed9951c77c451998cf60c42548588da2a218350764837cf8b20da6"
+  },
+  {
+    "id": "u-p6",
+    "role": "patient",
+    "username": "thomas.brennan",
+    "name": "Thomas Brennan",
+    "patientId": "p6",
+    "salt": "7c5079e973a115fa18545d1ac67a68e4",
+    "hash": "3207d45dd88b6b45154ef25d9476f62a1f2ac511b77f1dc102626e818621f266ed43822fe44753935831502267aa5063c97a7a0547cbd8a7b99f14d054a9b5aa"
+  },
+  {
+    "id": "u-p2",
+    "role": "patient",
+    "username": "james.okafor",
+    "name": "James Okafor",
+    "patientId": "p2",
+    "salt": "cb29a96830c3b66c0d2230e96edbb1e3",
+    "hash": "943ed02fb4f6355138214489ada655c62e46d7bfc001dadf9da66491eb17d8a882b3498ada4f9f54efe32ba8914fb15afa244d04c3ce47d2d6a0ab0293cfe9e9"
+  },
+  {
+    "id": "u-p7",
+    "role": "patient",
+    "username": "sophie.laurent",
+    "name": "Sophie Laurent",
+    "patientId": "p7",
+    "salt": "5f920b026905bed7d1348f7594abbe0d",
+    "hash": "4b190e16f942f9edb8bc2c89d5d0ce3abeef23f74d715935af46e4784bfe9e6d9efd7ffed616c54d03156886c768b5d2af31270b3aafd2f838ab0b926ae52ec5"
+  },
+  {
+    "id": "u-p8",
+    "role": "patient",
+    "username": "derek.williams",
+    "name": "Derek Williams",
+    "patientId": "p8",
+    "salt": "69a0760b6da2aa3a2ea029e3103e9d3d",
+    "hash": "94a412d70d4fa9f1cdd67195d55ec2ba08a2751462aed98131a4a65d1068c69dd218714fdfb9d605e143f7dd5b9c6922233de017f28d8a5a0fd01eed8ed8fa04"
+  },
+  {
+    "id": "u-p9",
+    "role": "patient",
+    "username": "aisha.rahman",
+    "name": "Aisha Rahman",
+    "patientId": "p9",
+    "salt": "ce395631fac18bf309c674093464bdf1",
+    "hash": "6f2efb84321042ed302e68d3502398a32d6d70d43388764caa154e9211167d433c2c0195ec8746c181327673c345c3c9af12b6398c207ca9c93dc7d2e330e6e3"
+  },
+  {
+    "id": "u-p10",
+    "role": "patient",
+    "username": "kevin.oneill",
+    "name": "Kevin O'Neill",
+    "patientId": "p10",
+    "salt": "dd43e29c401301e5a52a09fb223fa999",
+    "hash": "2220949188ba9f6d87bcb299f9ac7e867cb242e7a6be39ca16567f05bc954644ba182145877496ab57cbcd5dce722b1d69eac7ba6bfe523d6203d3763d711caf"
+  },
+  {
+    "id": "u-p11",
+    "role": "patient",
+    "username": "helen.park",
+    "name": "Helen Park",
+    "patientId": "p11",
+    "salt": "bcde3567c5741c4d4aa220b7203ffef2",
+    "hash": "cb0cb17545bd45a349c56d8b6ba46a4ca9e477ffbd45dfb4bdeaf460b13d0b3a8b673e4ad1346f52e4bed371f8228104526a835746d7884b538602f02e6c5d61"
+  },
+  {
+    "id": "u-p12",
+    "role": "patient",
+    "username": "george.mitchell",
+    "name": "George Mitchell",
+    "patientId": "p12",
+    "salt": "30b4e01880ab5461549ce2582f96cce2",
+    "hash": "26b1d2148d97199fd0d34c23fe7ca5770606b7f92929300d60b929fd18799abada9849cff4737dce3134a4af9282d98f41fcde6cb743642969da34a7e7ddf033"
+  },
+  {
+    "id": "u-p13",
+    "role": "patient",
+    "username": "nadia.hussain",
+    "name": "Nadia Hussain",
+    "patientId": "p13",
+    "salt": "2e6fe8d93371a885b05182caa53a3a6e",
+    "hash": "906450ed9ecd47ce0590dd34f335c182b36baac3089c0ce36fe66d4d044c1e7bfc3c6126e584019902c0dde186a8e361afba46c2f83af47e7f441e389649bab6"
+  },
+  {
+    "id": "u-p14",
+    "role": "patient",
+    "username": "margaret.doyle",
+    "name": "Margaret Doyle",
+    "patientId": "p14",
+    "salt": "0eaaf6398e291e92108622893bcd52cb",
+    "hash": "48355b88b7c18a32f9c0ae76578bd0ae3417bd469c9fefd0b547da18f8370a904cf47d617b8842184c067cbb13724eb3e76c2752529a041f7e2506ebdcb8c991"
+  },
+  {
+    "id": "u-p15",
+    "role": "patient",
+    "username": "samuel.ortiz",
+    "name": "Samuel Ortiz",
+    "patientId": "p15",
+    "salt": "a6f7e86ba153072bec5164919731f066",
+    "hash": "7cace9e291d379abe64991f8948531ef7b552fd02db0535f5812b7c968dd9e512be5913579adf0ff3c209228d67afd3935e783fc98e0a657b1fa90f02093c092"
+  }
+]
