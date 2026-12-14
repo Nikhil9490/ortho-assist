@@ -11,6 +11,8 @@ export type TabId =
   | "emergency"
   | "appointments"
   | "messages"
+  | "assistant"
+  | "questions"
   | "audit";
 
 export interface AuditEntry {

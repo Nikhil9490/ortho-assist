@@ -14,8 +14,23 @@ interface Source {
   verified: boolean;
 }
 
-export default function PriorAuth({ patient }: { patient: Patient }) {
+interface Extraction {
+  facts: Fact[];
+  dropped: number;
+  cached: boolean;
+  model: string;
+}
+
+export default function PriorAuth({ patient: base }: { patient: Patient }) {
   const { log, setDraft, setTab } = useApp();
+  // null = showing the built-in fixture facts. After "Run AI extraction", the model’s facts replace them.
+  const [extraction, setExtraction] = useState<Extraction | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const patient = useMemo<Patient>(
+    () => (extraction ? { ...base, facts: extraction.facts } : base),
+    [base, extraction],
+  );
   const res = useMemo(
     () => evaluatePolicy(policyFor(patient.requestedServiceId), patient),
     [patient],
@@ -25,6 +40,36 @@ export default function PriorAuth({ patient }: { patient: Patient }) {
   const [approved, setApproved] = useState(false);
 
   const incomplete = res.gaps.length > 0 || !res.ready;
+
+  async function runExtraction(fresh: boolean) {
+    setBusy(true);
+    setError("");
+    try {
+      const r = await fetch("/api/extract", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ patientId: base.id, fresh }),
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error ?? "Extraction failed");
+      const next: Extraction = {
+        facts: data.facts,
+        dropped: data.dropped,
+        cached: data.cached,
+        model: data.model,
+      };
+      const withFacts = { ...base, facts: next.facts };
+      setExtraction(next);
+      setLetter(buildLetter(withFacts, evaluatePolicy(policyFor(base.requestedServiceId), withFacts)));
+      setApproved(false);
+      setSource(null);
+      log("extraction.run", `${base.name}: ${next.facts.length} facts by ${next.model}${next.cached ? " (cached)" : ""}`);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Extraction failed");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   function openSource(fact: Fact, verified: boolean) {
     setSource({ fact, verified });
@@ -82,9 +127,43 @@ export default function PriorAuth({ patient }: { patient: Patient }) {
         }
       >
         <p className="text-sm text-slate-600">
-          {res.policy.payerNote} Extraction is a fixed fixture today (Claude extraction arrives on
-          Day 2). Every fact is checked against its source quote before it counts.
+          {res.policy.payerNote} Every fact is checked against its source quote before it counts, and
+          the rules engine, not the AI, decides met / partial / missing.
         </p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <button className={btn} disabled={busy} onClick={() => runExtraction(false)}>
+            {busy ? "Extracting…" : extraction ? "Re-run AI extraction" : "Run AI extraction"}
+          </button>
+          {extraction && (
+            <>
+              <button className={btnGhost} disabled={busy} onClick={() => runExtraction(true)}>
+                Force a fresh model call
+              </button>
+              <button
+                className={btnGhost}
+                disabled={busy}
+                onClick={() => {
+                  setExtraction(null);
+                  setLetter(buildLetter(base, evaluatePolicy(policyFor(base.requestedServiceId), base)));
+                  setApproved(false);
+                  setSource(null);
+                }}
+              >
+                Back to sample facts
+              </button>
+            </>
+          )}
+          <span className="text-xs text-slate-500">
+            {extraction
+              ? `AI extraction (${extraction.model})${extraction.cached ? ", saved result" : ""}: ${extraction.facts.length} facts, ${extraction.dropped} rejected by validation. AI suggestion: staff must still review the sources.`
+              : "Showing hand-written sample facts."}
+          </span>
+        </div>
+        {error && (
+          <p role="alert" className="mt-2 text-xs text-rose-700">
+            {error}
+          </p>
+        )}
         {res.unverifiedCount > 0 && (
           <div className="mt-3">
             <Alert kind="warn" title={`${res.unverifiedCount} unverified citation excluded`}>

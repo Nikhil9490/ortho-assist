@@ -15,10 +15,13 @@ import Guidance from "./Guidance";
 import Emergency from "./Emergency";
 import Appointments from "./Appointments";
 import Messages from "./Messages";
+import Assistant from "./Assistant";
+import Questions from "./Questions";
+import { useQuestions } from "@/lib/useQuestions";
 import Audit from "./Audit";
 import { btnGhost } from "./ui";
 
-const doctorTabs: { id: TabId; label: string }[] = [
+const allTabs: { id: TabId; label: string }[] = [
   { id: "authorization", label: "Prior authorization" },
   { id: "imaging", label: "X-rays & imaging" },
   { id: "medicines", label: "Medicines" },
@@ -26,10 +29,15 @@ const doctorTabs: { id: TabId; label: string }[] = [
   { id: "emergency", label: "Emergency check" },
   { id: "appointments", label: "Appointments" },
   { id: "messages", label: "Messages" },
+  { id: "questions", label: "Patient questions" },
+  { id: "assistant", label: "AI assistant" },
   { id: "audit", label: "Audit log" },
 ];
 // Patients never see staff-only screens (prior authorization, audit log).
-const patientTabs = doctorTabs.filter((t) => t.id !== "authorization" && t.id !== "audit");
+// The AI assistant is for patients; the question inbox is for doctors.
+const doctorOnly: TabId[] = ["authorization", "audit", "questions"];
+const patientTabs = allTabs.filter((t) => !doctorOnly.includes(t.id));
+const doctorTabs = allTabs.filter((t) => t.id !== "assistant");
 
 interface Session {
   user: SessionUser;
@@ -56,6 +64,10 @@ function Shell({ session, onSignOut }: { session: Session; onSignOut: () => void
   const patient = patients.find((p) => p.id === patientId) ?? patients[0];
 
   const tabs = isDoctor ? doctorTabs : patientTabs;
+  const q = useQuestions();
+  const openQuestions = q.notes.filter((n) => n.status === "sent").length;
+  const urgentQuestions = q.notes.some((n) => n.status === "sent" && n.urgency === "urgent");
+  const awaitingReply = q.notes.filter((n) => n.doctorReply).length;
   const activeTab = tabs.some((t) => t.id === tab) ? tab : tabs[0].id;
 
   return (
@@ -133,6 +145,19 @@ function Shell({ session, onSignOut }: { session: Session; onSignOut: () => void
                   }`}
                 >
                   {t.label}
+                  {isDoctor && t.id === "questions" && openQuestions > 0 && (
+                    <span
+                      className={`ml-2 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${urgentQuestions ? "bg-rose-600 text-white" : "bg-amber-400 text-slate-900"}`}
+                      aria-label={`${openQuestions} new questions`}
+                    >
+                      {openQuestions}
+                    </span>
+                  )}
+                  {!isDoctor && t.id === "assistant" && awaitingReply > 0 && (
+                    <span className="ml-2 rounded-full bg-emerald-500 px-1.5 py-0.5 text-[10px] font-semibold text-white" aria-label="Doctor replies">
+                      {awaitingReply}
+                    </span>
+                  )}
                 </button>
               </li>
             ))}
@@ -150,6 +175,12 @@ function Shell({ session, onSignOut }: { session: Session; onSignOut: () => void
             <Appointments key={patient.id} patient={patient} role={user.role} />
           )}
           {activeTab === "messages" && <Messages key={patient.id} patient={patient} role={user.role} />}
+          {activeTab === "questions" && isDoctor && (
+            <Questions notes={q.notes} loaded={q.loaded} refresh={q.refresh} />
+          )}
+          {activeTab === "assistant" && !isDoctor && (
+            <Assistant key={patient.id} patient={patient} notes={q.notes} doctor={q.doctor} refresh={q.refresh} />
+          )}
           {activeTab === "audit" && isDoctor && <Audit />}
         </main>
       </div>
@@ -184,6 +215,14 @@ export default function App() {
   }, []);
 
   async function signOut() {
+    try {
+      // Do not leave a patient’s chat in this browser for the next person.
+      Object.keys(sessionStorage)
+        .filter((k) => k.startsWith("ortho.chat."))
+        .forEach((k) => sessionStorage.removeItem(k));
+    } catch {
+      /* storage unavailable */
+    }
     await fetch("/api/logout", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
